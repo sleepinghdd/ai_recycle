@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>재활용 쓰레기 분류 AI</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- 로딩 화면 -->
+    <div id="loading-screen" class="loading-screen">
+        <div class="loading-content">
+            <div class="recycle-spinner">♻️</div>
+            <p>AI 모델을 불러오는 중...</p>
+        </div>
+    </div>
+
+    <!-- 메인 컨테이너 -->
+    <div class="container">
+        <header>
+            <h1>♻️ 재활용 쓰레기 분류 AI</h1>
+            <p class="subtitle">AI가 재활용품을 자동으로 분류해드립니다</p>
+        </header>
+
+        <!-- 입력 모드 선택 탭 -->
+        <div class="mode-tabs">
+            <button class="tab-button active" data-mode="webcam">
+                📹 웹캠 사용
+            </button>
+            <button class="tab-button" data-mode="upload">
+                📁 파일 업로드
+            </button>
+        </div>
+
+        <!-- 메인 콘텐츠 - 수평 레이아웃 -->
+        <div class="content-wrapper">
+            <!-- 입력 영역 -->
+            <div class="input-section">
+                <!-- 웹캠 모드 -->
+                <div id="webcam-mode" class="input-mode active">
+                    <div class="webcam-container">
+                        <video id="webcam" autoplay playsinline></video>
+                        <canvas id="canvas" style="display: none;"></canvas>
+                    </div>
+                    <div class="webcam-controls">
+                        <button id="start-webcam" class="btn btn-primary">웹캠 시작</button>
+                        <button id="stop-webcam" class="btn btn-secondary" style="display: none;">웹캠 중지</button>
+                    </div>
+                </div>
+
+                <!-- 파일 업로드 모드 -->
+                <div id="upload-mode" class="input-mode">
+                    <div class="upload-container">
+                        <div id="drop-zone" class="drop-zone">
+                            <p>📷 이미지를 드래그하거나 클릭해서 업로드하세요</p>
+                            <input type="file" id="file-input" accept="image/*" style="display: none;">
+                        </div>
+                        <img id="uploaded-image" style="display: none;">
+                    </div>
+                </div>
+            </div>
+
+            <!-- 분류 결과 -->
+            <div id="results-section" class="results-section" style="display: none;">
+                <h2>분류 결과</h2>
+                
+                <!-- 신뢰도 경고 -->
+                <div id="confidence-warning" class="warning-box" style="display: none;">
+                    분류 신뢰도가 낮습니다. 이미지를 더 가까이에서 촬영하거나 조명을 개선해보세요.
+                </div>
+
+                <!-- 최상위 예측 -->
+                <div id="top-prediction" class="top-prediction">
+                    <div class="prediction-icon"></div>
+                    <div class="prediction-text">
+                        <h3 id="top-class">-</h3>
+                        <p id="top-confidence">-</p>
+                    </div>
+                </div>
+
+                <!-- 재활용 안내 정보 -->
+                <div id="recycling-info" class="recycling-info">
+                    <h3>재활용 안내</h3>
+                    <p id="recycling-guide">분류 결과를 기다리는 중...</p>
+                </div>
+
+                <!-- 모든 예측 확률 -->
+                <div class="predictions-list">
+                    <h3>전체 분류 확률</h3>
+                    <div id="all-predictions"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>Made with 💚 for Earth • AI 재활용 분류</p>
+    </footer>
+
+    <!-- TensorFlow.js 라이브러리 -->
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@3.11.0/dist/tf.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,22 @@
+# Python
+*.py
+*.pyc
+__pycache__/
+.venv/
+venv/
+env/
+
+# 원본 모델 파일 (용량이 크고 변환된 파일 사용)
+keras_model.h5
+labels.txt
+
+# 시스템 파일
+.DS_Store
+Thumbs.db
+*.log
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
